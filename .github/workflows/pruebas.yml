@@ -1,0 +1,15 @@
+name: Pruebas
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    name: Pruebas
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash prueba.sh
